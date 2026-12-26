@@ -13,7 +13,7 @@
 .ed-chart-head h3,.ed-infographic .atlas-heading-label strong{display:block;margin:0 0 8px;font-size:clamp(22px,2.4vw,30px);line-height:1.16;letter-spacing:-.025em;color:#1f1914}
 .ed-chart-head p{margin:0 0 16px!important;font-size:15.5px;line-height:1.5;color:#5c4a3b;max-width:72ch}
 
-.ed-quick-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ed-quick-chips{grid-column:1/-1;display:grid;gap:8px;margin:0 0 12px}.ed-quick-group{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.ed-quick-label{font-size:13px;font-weight:700;min-width:145px;color:#342314}
 .ed-chip{border:1.5px solid #d9b896;background:#fff;color:#5c381c;font-size:13px;font-weight:700;padding:6px 11px;border-radius:3px;cursor:pointer;transition:all .15s}
 .ed-chip:hover,.ed-chip.active{background:#983e0a;color:#fff;border-color:#983e0a}
 .atlas-reset.active,.atlas-mode-toggle.active{background:#983e0a;color:#fff;border-color:#983e0a}

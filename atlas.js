@@ -105,19 +105,21 @@ function nativeMap(container,selectFn,initialName='',opts={}){
  }
 
  if(quickRow){
-  const picks=[
-   ['Самый доступный – ТАО','Троицкий административный округ'],
-   ['Капотня – 277 тыс.','Капотня'],
-   ['Рязанский','Рязанский'],
-   ['Сокольники','Сокольники'],
-   ['Якиманка – 812 тыс.','Якиманка'],
-   ['Максимум – Хамовники','Хамовники']
+  const ranked=A.districts.filter(d=>Number.isFinite(d.price)&&d.price>0).slice().sort((a,b)=>a.price-b.price);
+  const groups=[
+   ['Самые доступные',ranked.slice(0,3)],
+   ['Самые дорогие',ranked.slice(-3)]
   ];
-  for(const [lbl,dname] of picks){
-   const item=A.districts.find(x=>x.name===dname);
-   if(!item)continue;
-   const b=el('button','ed-chip',lbl);b.type='button';
-   b.onclick=()=>show(item);quickRow.append(b);
+  for(const [label,items] of groups){
+   const group=el('div','ed-quick-group');
+   group.setAttribute('role','group');group.setAttribute('aria-label',label);
+   group.append(el('strong','ed-quick-label',label));
+   for(const item of items){
+    const name=item.okrug==='ТАО'?'Троицкий округ':item.name;
+    const b=el('button','ed-chip',name+' – '+fmt(item.price/1000)+' тыс. ₽');b.type='button';
+    b.onclick=()=>show(item);group.append(b);
+   }
+   quickRow.append(group);
   }
  }
 
