@@ -335,7 +335,7 @@ function city(c,w,h,cover=false,night=false,t=0){
   for(let wx=368;wx<468;wx+=34)windowPane(c,wx,252,28,19);
   box(c,376,280,16,12,P.ink);box(c,462,280,16,12,P.ink);
   ppanel(c,18,16,152,32,'#fff7e8','#ffffff','#d9b894');
-  text(c,'МОСКВА · 2026',30,37,P.ink,14);
+  text(c,'МОСКВА – 2026',30,37,P.ink,14);
  }
 }
 
@@ -416,9 +416,9 @@ function station(c,w,h,t){
  }
  // Electronic arrival board & station clock
  ppanel(c,184,16,352,50,'#3b2317','#784b33','#24140c');
- text(c,'МОСКВА · ЛЕНИНГРАДСКИЙ ВОКЗАЛ',202,36,'#fff4dc',13);
+ text(c,'МОСКВА – ЛЕНИНГРАДСКИЙ ВОКЗАЛ',202,36,'#fff4dc',13);
  const colon=((t*2)|0)%2?':':' ';
- text(c,'08'+colon+'14  ТВЕРЬ – МОСКВА · 1 ПУТЬ · ПРИБЫЛ',206,55,'#ffb861',10);
+ text(c,'08'+colon+'14  ТВЕРЬ – МОСКВА – 1 ПУТЬ – ПРИБЫЛ',206,55,'#ffb861',10);
  ppanel(c,128,20,42,42,'#fff7e8','#ffffff','#cfb08c');
  px(c,148,28,2,14,P.ink);px(c,148,40,11,2,'#c2611e');
  // Bench, luggage, passengers & Metro sign
@@ -504,7 +504,7 @@ function cafe(c,t){
  box(c,246,44,44,16,'#3d2418');text(c,'КОФЕ',253,56,'#ffb963',10);
  // Chalkboard menu & barista counter
  ppanel(c,36,34,174,76,'#34261f','#6e4d38','#221712');
- text(c,'КОФЕ · ЧАЙ · ВЫПЕЧКА',48,53,'#ffe7bf',11);
+ text(c,'КОФЕ – ЧАЙ – ВЫПЕЧКА',48,53,'#ffe7bf',11);
  text(c,'КАПУЧИНО ...... 280 ₽',48,72,'#e7c29f',10);
  text(c,'РАФ ЦИТРУС .... 320 ₽',48,87,'#e7c29f',10);
  text(c,'КРУАССАН ...... 190 ₽',48,101,'#f2b272',10);
@@ -599,7 +599,7 @@ function officeRoom(c,w,h,t){
  box(c,514,44,15,15,'#ffd685','#a87542');box(c,514,63,15,15,'#f0a875','#a87542');
  // Office plaque, bookshelves & bubbling water cooler
  ppanel(c,562,40,110,42,'#7c4b2b','#a86c44','#52301b');
- text(c,'ОФИС · ОТДЕЛ',574,66,'#fff6e5',12);
+ text(c,'ОФИС – ОТДЕЛ',574,66,'#fff6e5',12);
  box(c,56,142,30,56,'#efe6da',P.ink);box(c,60,118,22,26,'#9ec8cf',P.ink);
  if(((t*3)|0)%3===0)px(c,69,126,4,4,'#e8fafa');
  // Three workstations
@@ -625,13 +625,13 @@ function bankRoom(c,w,h,t){
  roomShell(c,'#f2e3CA','#e6d4b5',true);
  // Digital LED Key Rate & Queue display
  ppanel(c,48,36,252,74,'#2d1c13','#5c3b28','#1a0f0a');
- text(c,'ИПОТЕЧНЫЙ ЦЕНТР · МОСКВА',62,56,'#ffd89c',12);
+ text(c,'ИПОТЕЧНЫЙ ЦЕНТР – МОСКВА',62,56,'#ffd89c',12);
  text(c,'КЛЮЧЕВАЯ СТАВКА ЦБ: 14,0%',62,76,'#fff7e8',12);
  const blink=((t*2.2)|0)%2===0;
  text(c,'ТАЛОН А-024  ->  ОКНО № 2',62,96,blink?'#ffad57':'#d98236',11);
  windowPane(c,326,38,156,70);
  ppanel(c,508,40,164,48,'#9e4816','#cf6a2d','#692d0b');
- text(c,'БАНК · ИПОТЕКА',528,69,'#fff7e8',14);
+ text(c,'БАНК – ИПОТЕКА',528,69,'#fff7e8',14);
  // Three glass teller windows
  for(let j=0;j<3;j++){
   const x=104+j*188;

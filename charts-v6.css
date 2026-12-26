@@ -23,6 +23,6 @@
 .atlas-rate-labels{display:flex;flex-wrap:wrap;gap:5px 14px;margin:6px 0;color:#57351d;font-size:.81rem}
 .atlas-rate-labels span::before{content:'';display:inline-block;width:10px;height:3px;vertical-align:middle;margin-right:6px;background:#a54e11}
 .atlas-rate-labels .atlas-rate-ddu::before{background:#dd9551}
-.atlas-key-rate{border-left:3px solid #a54e11;padding:8px 12px;margin:10px 0 0;background:#fff1d9;font-size:.89rem}
+.atlas-key-rate{padding:8px 12px;margin:10px 0 0;background:#fff1d9;font-size:.89rem}
 .atlas-key-rate p{margin:6px 0}
 @media(max-width:590px){.atlas-donut-layout{grid-template-columns:1fr}.atlas-donut-svg{max-width:260px}.atlas-price-panels{gap:4px}.atlas-price-row,.atlas-price-ticks{column-gap:4px}.atlas-line-panel figcaption{font-size:.77rem;margin-left:4px}}

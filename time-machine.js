@@ -23,8 +23,8 @@
   container.innerHTML='';
   container.classList.add('hero-meter-ready');
   const head=element('div','hm-head');
-  head.append(element('p','eyebrow','Главная метрика · Сколько месяцев жизни стоит 1 м²?'),element('strong','hm-title','Переведите квадратный метр Москвы в своё рабочее время'));
-  const marketRow=element('div','hm-markets'),btnP=element('button','hm-tab','Новостройки · '+cash(now.primary)+'/м²'),btnS=element('button','hm-tab','Вторичка · '+cash(now.secondary)+'/м²');
+  head.append(element('p','eyebrow','Главная метрика – Сколько месяцев жизни стоит 1 м²?'),element('strong','hm-title','Переведите квадратный метр Москвы в своё рабочее время'));
+  const marketRow=element('div','hm-markets'),btnP=element('button','hm-tab','Новостройки – '+cash(now.primary)+'/м²'),btnS=element('button','hm-tab','Вторичка – '+cash(now.secondary)+'/м²');
   btnP.type='button';btnS.type='button';
   marketRow.append(btnP,btnS);
   const presets=element('div','hm-presets');
@@ -35,7 +35,7 @@
   Object.assign(rng,{type:'range',min:40000,max:300000,step:5000,value:100000});
   rng.setAttribute('aria-label','Ваш ежемесячный доход после налогов');
   sliderWrap.append(sliderTop,rng);
-  for(const [val,txt] of [[60000,'60 тыс. · старт Жени'],[100000,'100 тыс. · ориентир'],[Math.round(now.net),'171 тыс. · средняя H1 2026']]){
+  for(const [val,txt] of [[60000,'60 тыс. – старт Жени'],[100000,'100 тыс. – ориентир'],[Math.round(now.net),'171 тыс. – средняя H1 2026']]){
    const b=element('button','hm-preset',txt);b.type='button';
    b.onclick=()=>{rng.value=val;draw()};
    presets.append(b);
@@ -69,7 +69,7 @@
  }
 
  function render(container,{game=false,income=100000}={}){
-  const wrap=element('section','time-machine');wrap.innerHTML='<header class="tm-header"><p class="eyebrow">Машина времени · 2017–2026</p><h3>Сколько месяцев жизни стоит метр?</h3><p>Переместитесь в разные годы. Сначала сравним цены с зарплатой своего времени, затем посчитаем, сколько нужно откладывать для покупки квартиры. 2026 – только январь–июнь, не полный год.</p></header><div class="tm-controls"></div><div class="tm-results"></div><div class="tm-insight"></div><details class="tm-method"><summary>Как посчитано и откуда данные</summary><p>Среднее после НДФЛ – расчёт для получателя средней начисленной зарплаты работников организаций Москвы (× 0,87), а не наблюдаемая медиана доходов молодёжи. Цена метра – среднее квартальных цен первичного или вторичного жилья. Периоды 2017–2024 и 2025–2026 собраны из разных таблиц Росстата и ЦБ; для крайних точек взяты сопоставимые первые полугодия.</p><p>В режиме фиксированной зарплаты сравниваются номинальные суммы разных лет при неизменных ценах, доходах и доле накоплений, без процентов и инфляции. Не прогноз.</p><p><a href="https://www.fedstat.ru/indicator/57824" target="_blank" rel="noopener">Росстат / ЕМИСС: зарплата</a> · <a href="https://77.rosstat.gov.ru/folder/188598" target="_blank" rel="noopener">Мосстат</a> · <a href="https://www.fedstat.ru/indicator/31452" target="_blank" rel="noopener">ЕМИСС: цены</a> · <a href="https://www.cbr.ru/Collection/Collection/File/64584/mortgage_lending_market_2610_78.pdf#page=89" target="_blank" rel="noopener">Банк России: цены 2026</a> · <a href="https://www.nalog.gov.ru/rn77/news/tax_doc_news/15562179/" target="_blank" rel="noopener">ФНС: НДФЛ</a>.</p></details>';
+  const wrap=element('section','time-machine');wrap.innerHTML='<header class="tm-header"><p class="eyebrow">Машина времени – 2017–2026</p><h3>Сколько месяцев жизни стоит метр?</h3><p>Переместитесь в разные годы. Сначала сравним цены с зарплатой своего времени, затем посчитаем, сколько нужно откладывать для покупки квартиры. 2026 – только январь–июнь, не полный год.</p></header><div class="tm-controls"></div><div class="tm-results"></div><div class="tm-insight"></div><details class="tm-method"><summary>Как посчитано и откуда данные</summary><p>Среднее после НДФЛ – расчёт для получателя средней начисленной зарплаты работников организаций Москвы (× 0,87), а не наблюдаемая медиана доходов молодёжи. Цена метра – среднее квартальных цен первичного или вторичного жилья. Периоды 2017–2024 и 2025–2026 собраны из разных таблиц Росстата и ЦБ; для крайних точек взяты сопоставимые первые полугодия.</p><p>В режиме фиксированной зарплаты сравниваются номинальные суммы разных лет при неизменных ценах, доходах и доле накоплений, без процентов и инфляции. Не прогноз.</p><p><a href="https://www.fedstat.ru/indicator/57824" target="_blank" rel="noopener">Росстат / ЕМИСС: зарплата</a> – <a href="https://77.rosstat.gov.ru/folder/188598" target="_blank" rel="noopener">Мосстат</a> – <a href="https://www.fedstat.ru/indicator/31452" target="_blank" rel="noopener">ЕМИСС: цены</a> – <a href="https://www.cbr.ru/Collection/Collection/File/64584/mortgage_lending_market_2610_78.pdf#page=89" target="_blank" rel="noopener">Банк России: цены 2026</a> – <a href="https://www.nalog.gov.ru/rn77/news/tax_doc_news/15562179/" target="_blank" rel="noopener">ФНС: НДФЛ</a>.</p></details>';
   container.append(wrap);const ctrl=wrap.querySelector('.tm-controls'),out=wrap.querySelector('.tm-results'),insight=wrap.querySelector('.tm-insight');
   let yearsel=element('select'),newyear=element('select'),market=element('select'),mode=element('select');
   function opts(sel,items){for(const [v,t] of items){const o=element('option','',t);o.value=v;sel.append(o)}}
@@ -79,7 +79,7 @@
   function slider(label,min,max,value,step,printer){const span=element('strong','tm-input-value',printer(value)),el=element('input','tm-slider');Object.assign(el,{type:'range',min,max,step,value});const l=control(label,el);l.insertBefore(span,el);return {el,span,printer,l}}
   const fixed=slider('Доход на руки в месяц',10000,300000,100000,5000,v=>cash(v));const area=slider('Площадь квартиры',18,70,35,1,v=>fmt(v)+' м²');const share=slider('Откладываем от дохода',5,100,30,5,v=>fmt(v)+'%');
   const tiles=(n)=>{const div=element('div','tm-tiles');div.setAttribute('aria-label',fmt(n,2)+' м² за год');for(let i=0;i<Math.max(1,Math.min(16,Math.ceil(n)));i++){const tile=element('span','tm-tile');const fill=element('i');fill.style.width=(Math.max(0,Math.min(1,n-i))*100)+'%';tile.append(fill);div.append(tile)}if(n>16)div.append(element('b','tm-more','+'+fmt(n-16,1)+' м²'));return div};
-  function panel(r,c,tag){const p=element('div','tm-panel');p.append(element('div','tm-period',tag+' · '+r.periodLabel),element('strong','tm-wage',cash(c.wage)),element('span','tm-muted',mode.value==='average'?'Расчётная средняя зарплата на руки':'Условный ежемесячный доход'));const price=element('div','tm-fig');price.append(element('span','','Цена 1 м²'),element('strong','',cash(c.p)));p.append(price);const n=element('div','tm-hero-number');n.append(element('b','',fmt(c.one,2)),element('span','','полных зарплат за 1 м²'));p.append(n,element('p','tm-caption','Сколько метров можно накопить за год при выбранной доле:'),tiles(c.units),element('strong','tm-unit',fmt(c.units,2)+' м² за год'));const facts=element('div','tm-list');[['Квартира '+area.el.value+' м²',cash(c.home)],['Откладываем в месяц',cash(c.month)],['На взнос 20%',pluralYear(c.down)],['На полную цену',pluralYear(c.full)]].forEach(([a,b])=>{const row=element('div');row.append(element('span','',a),element('b','',b));facts.append(row)});p.append(facts);return p}
+  function panel(r,c,tag){const p=element('div','tm-panel');p.append(element('div','tm-period',tag+' – '+r.periodLabel),element('strong','tm-wage',cash(c.wage)),element('span','tm-muted',mode.value==='average'?'Расчётная средняя зарплата на руки':'Условный ежемесячный доход'));const price=element('div','tm-fig');price.append(element('span','','Цена 1 м²'),element('strong','',cash(c.p)));p.append(price);const n=element('div','tm-hero-number');n.append(element('b','',fmt(c.one,2)),element('span','','полных зарплат за 1 м²'));p.append(n,element('p','tm-caption','Сколько метров можно накопить за год при выбранной доле:'),tiles(c.units),element('strong','tm-unit',fmt(c.units,2)+' м² за год'));const facts=element('div','tm-list');[['Квартира '+area.el.value+' м²',cash(c.home)],['Откладываем в месяц',cash(c.month)],['На взнос 20%',pluralYear(c.down)],['На полную цену',pluralYear(c.full)]].forEach(([a,b])=>{const row=element('div');row.append(element('span','',a),element('b','',b));facts.append(row)});p.append(facts);return p}
   function update(){[fixed,area,share].forEach(q=>q.span.textContent=q.printer(+q.el.value));fixed.l.hidden=mode.value==='average';const a=by(yearsel.value),b=by(newyear.value),m=market.value,x=savingsFor(a,m,mode.value,+fixed.el.value,+share.el.value,+area.el.value),y=savingsFor(b,m,mode.value,+fixed.el.value,+share.el.value,+area.el.value);out.replaceChildren(panel(a,x,'Тогда'),panel(b,y,'Сейчас'));const change=(y.one/x.one-1)*100,trend=Math.abs(change)<.05?'почти не изменилось':(change>0?'выросло':'снизилось')+' на '+fmt(Math.abs(change),1)+'%';insight.replaceChildren(element('strong','','Сколько полных зарплат стоит один метр: '+trend+'.'),element('p','','Полная зарплата не равна сбережениям. При выбранной доле накоплений срок покупки '+(y.full>x.full?'вырос':y.full<x.full?'сократился':'не изменился')+': '+pluralYear(x.full)+' → '+pluralYear(y.full).replace(/\.$/,'')+'. Это условный расчёт.'))}
   for(const a of [yearsel,newyear,market,mode,fixed.el,area.el,share.el])a.addEventListener('input',update);fixed.el.value=income;const preset=element('button','tm-preset','Проверить сценарий: 100 000 ₽');preset.type='button';preset.onclick=()=>{mode.value='fixed';fixed.el.value=100000;update()};ctrl.append(preset);update();return wrap;
  }
@@ -119,7 +119,7 @@
   });
   section.append(spot,cols);pick(activeIdx);
   const text=element('p','atlas-source');
-  text.innerHTML='На основе <a href="https://datawrapper.dwcdn.net/oRHjb/1/" target="_blank" rel="noopener">оригинала в Datawrapper</a> · Росстат, Мосстат, ФНС · Автор: Панина Елизавета. *2026 – I полугодие.';
+  text.innerHTML='На основе <a href="https://datawrapper.dwcdn.net/oRHjb/1/" target="_blank" rel="noopener">оригинала в Datawrapper</a> – Росстат, Мосстат, ФНС – Автор: Панина Елизавета. *2026 – I полугодие.';
   section.append(text);container.append(section);return section;
  }
 
@@ -127,7 +127,7 @@
   if(!container)return null;
   const sec=element('section','ed-infographic ed-wage-card');
   const head=element('div','ed-chart-head');
-  head.innerHTML='<span class="ed-kicker">Интерактивный график · 2017–2025 и I полугодие 2026 года</span><h3>Как выросла расчётная зарплата на руки в Москве</h3><p>Наводите курсор или нажимайте на любой год, чтобы сравнить зарплату после вычета 13% НДФЛ, сумму до налога и покупательную способность в квадратных метрах.</p>';
+  head.innerHTML='<span class="ed-kicker">Интерактивный график – 2017–2025 и I полугодие 2026 года</span><h3>Как выросла расчётная зарплата на руки в Москве</h3><p>Наводите курсор или нажимайте на любой год, чтобы сравнить зарплату после вычета 13% НДФЛ, сумму до налога и покупательную способность в квадратных метрах.</p>';
   const trend=rows.filter(r=>r.months===12||r.year===2026),max=Math.max(...trend.map(r=>r.net));
   const spot=element('div','ed-spotlight ed-triple-spot');
   const cols=element('div','ed-wage-bars');
@@ -136,7 +136,7 @@
    const prev=idx>0?trend[idx-1]:null,yoy=prev?Math.round((r.net/prev.net-1)*100):null;
    [...cols.children].forEach((c,i)=>c.classList.toggle('is-active',i===idx));
    spot.innerHTML=
-    '<div><span>Период'+(r.months===6?' · неполный год (янв–июн)':' · полный год')+'</span><strong>'+r.periodLabel+'</strong><small>'+(yoy!==null?'+'+yoy+'% к предыдущему периоду':'Точка отсчёта ряда')+'</small></div>'+
+    '<div><span>Период'+(r.months===6?' – неполный год (янв–июн)':' – полный год')+'</span><strong>'+r.periodLabel+'</strong><small>'+(yoy!==null?'+'+yoy+'% к предыдущему периоду':'Точка отсчёта ряда')+'</small></div>'+
     '<div><span>На руки (−13% НДФЛ)</span><strong style="color:#983e0a">'+cash(Math.round(r.net))+'/мес.</strong><small>До НДФЛ: '+cash(gross)+'/мес. (×'+mult+' к H1 2017)</small></div>'+
     '<div><span>Покупательная способность</span><strong>'+fmt(1/r.monthsPrimary1,2)+' м² новостройки</strong><small>или '+fmt(1/r.monthsSecondary1,2)+' м² вторички за 1 зарплату</small></div>';
   }
@@ -149,7 +149,7 @@
    cols.append(col);
   });
   const foot=element('p','ed-chart-foot');
-  foot.innerHTML='<span>Диаграмма по данным автора: <strong>Панина Елизавета</strong> · Источники: Росстат (ЕМИСС 57824), Мосстат, ФНС.</span><a href="https://datawrapper.dwcdn.net/oRHjb/1/" target="_blank" rel="noopener">Оригинал инфографики в Datawrapper ↗</a>';
+  foot.innerHTML='<span>Диаграмма по данным автора: <strong>Панина Елизавета</strong> – Источники: Росстат (ЕМИСС 57824), Мосстат, ФНС.</span><a href="https://datawrapper.dwcdn.net/oRHjb/1/" target="_blank" rel="noopener">Оригинал инфографики в Datawrapper ↗</a>';
   sec.append(head,spot,cols,foot);
   container.append(sec);
   pick(trend.length-1);
@@ -158,7 +158,7 @@
 
  function ratioChart(container){
   const section=element('section','tm-chart');
-  section.append(element('p','eyebrow','Интерактивный график · Ведите мышкой или двигайте ползунок'),element('h3','','Сколько полных зарплат стоит 1 м²: новостройки против вторички'),element('p','tm-muted','Чем ниже линия, тем доступнее квадратный метр для получателя средней зарплаты своего года. 2026 – только I полугодие.'));
+  section.append(element('p','eyebrow','Интерактивный график – Ведите мышкой или двигайте ползунок'),element('h3','','Сколько полных зарплат стоит 1 м²: новостройки против вторички'),element('p','tm-muted','Чем ниже линия, тем доступнее квадратный метр для получателя средней зарплаты своего года. 2026 – только I полугодие.'));
   const trend=rows.filter(r=>r.months===12||r.year===2026),W=860,H=380,left=60,right=830,top=38,bottom=312,max=4,x=i=>left+(right-left)*i/(trend.length-1),y=v=>bottom-(v/max)*(bottom-top),NS='http://www.w3.org/2000/svg',svg=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
 
   const info=element('div','timeline-info ratio-live-info');
@@ -207,7 +207,7 @@
    hiS.setAttribute('cx',xx);hiS.setAttribute('cy',y(r.monthsSecondary1));
    const note=milestones[r.year]||'';
    info.replaceChildren(
-    element('strong','',r.periodLabel+(note?' · '+note:'')),
+    element('strong','',r.periodLabel+(note?' – '+note:'')),
     element('span','dark-series','Новостройки: '+fmt(r.monthsPrimary1,2)+' зарп./м² ('+cash(r.primary)+')'),
     element('span','light-series','Вторичка: '+fmt(r.monthsSecondary1,2)+' зарп./м² ('+cash(r.secondary)+')'),
     element('span','wage-series','Зарплата на руки: '+cash(r.net))
@@ -227,12 +227,12 @@
  function areaWidget(container){
   if(!container)return null;
   const sec=element('section','tm-chart area-interactive');
-  sec.append(element('p','eyebrow','Интерактивное сравнение метража · ЦИАН'),element('h3','','Квартиры в новостройках стали компактнее на 11,7 м²'));
-  const tabs=element('div','hm-markets'),b1=element('button','hm-tab','2014 год · 60,1 м²'),b2=element('button','hm-tab','2023 год · 48,4 м²');
+  sec.append(element('p','eyebrow','Интерактивное сравнение метража – ЦИАН'),element('h3','','Квартиры в новостройках стали компактнее на 11,7 м²'));
+  const tabs=element('div','hm-markets'),b1=element('button','hm-tab','2014 год – 60,1 м²'),b2=element('button','hm-tab','2023 год – 48,4 м²');
   b1.type='button';b2.type='button';tabs.append(b1,b2);
   const stage=element('div','area-stage'),outer=element('div','area-box-2014'),inner=element('div','area-box-2023'),caption=element('div','area-caption');
-  outer.append(element('span','area-tag-14','2014 · 60,1 м²'),inner);
-  inner.append(element('span','area-tag-23','2023 · 48,4 м²'));
+  outer.append(element('span','area-tag-14','2014 – 60,1 м²'),inner);
+  inner.append(element('span','area-tag-23','2023 – 48,4 м²'));
   stage.append(outer,caption);
   sec.append(tabs,stage);
   const note=element('p','note');
@@ -256,13 +256,13 @@
  function budgetSwitcher(container){
   if(!container)return null;
   const sec=element('section','tm-chart budget-switcher');
-  sec.append(element('p','eyebrow','Интерактивный тест бюджета · Выберите свой доход'),element('h3','','Что реально по карману в Москве при вашем доходе?'),element('p','tm-muted','Нажмите на доход или подвигайте ползунок – таблица сразу покажет остаток после жилья и обычных расходов на жизнь.'));
+  sec.append(element('p','eyebrow','Интерактивный тест бюджета – Выберите свой доход'),element('h3','','Что реально по карману в Москве при вашем доходе?'),element('p','tm-muted','Нажмите на доход или подвигайте ползунок – таблица сразу покажет остаток после жилья и обычных расходов на жизнь.'));
   const presets=element('div','hm-presets');
   const rngWrap=element('label','hm-slider-wrap'),top=element('div','hm-slider-top'),val=element('strong','hm-income-val','100 000 ₽');
   top.append(element('span','','Доход на руки в месяц:'),val);
   const rng=element('input','hm-range');Object.assign(rng,{type:'range',min:50000,max:350000,step:10000,value:100000});
   rngWrap.append(top,rng);
-  for(const [inc,lbl] of [[60000,'60 тыс. · старт'],[100000,'100 тыс.'],[150000,'150 тыс.'],[250000,'250 тыс. · семья']]){
+  for(const [inc,lbl] of [[60000,'60 тыс. – старт'],[100000,'100 тыс.'],[150000,'150 тыс.'],[250000,'250 тыс. – семья']]){
    const b=element('button','hm-preset',lbl);b.type='button';b.onclick=()=>{rng.value=inc;draw()};presets.append(b);
   }
   const list=element('div','bs-list'),verdict=element('div','tm-insight');
@@ -291,7 +291,7 @@
     if(ok&&it.kind==='rent')affordableRent++;
     const row=element('div','bs-row '+(ok?'ok':'tight'));
     const barW=Math.min(100,Math.round(it.cost/Math.max(inc,1)*100));
-    row.innerHTML='<div class="bs-top"><span>'+it.name+'</span><strong>'+cash(it.cost)+'/мес.</strong></div><div class="bs-bar"><i style="width:'+barW+'%"></i></div><div class="bs-bot"><span>'+(it.kind==='rent'?'Аренда':'Ипотека')+' · '+Math.round(it.cost/inc*100)+'% дохода</span><b>'+(rem>=0?'Остаток +'+cash(rem):'Дефицит −'+cash(-rem))+'</b></div>';
+    row.innerHTML='<div class="bs-top"><span>'+it.name+'</span><strong>'+cash(it.cost)+'/мес.</strong></div><div class="bs-bar"><i style="width:'+barW+'%"></i></div><div class="bs-bot"><span>'+(it.kind==='rent'?'Аренда':'Ипотека')+' – '+Math.round(it.cost/inc*100)+'% дохода</span><b>'+(rem>=0?'Остаток +'+cash(rem):'Дефицит −'+cash(-rem))+'</b></div>';
     list.append(row);
    }
    verdict.innerHTML=affordableBuy>0

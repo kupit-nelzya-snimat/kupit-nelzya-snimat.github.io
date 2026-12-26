@@ -22,7 +22,7 @@
 .atlas-hover-tip{position:absolute;z-index:5;pointer-events:none;background:#2c1b10f2;color:#fff8ee;padding:6px 10px;border:1.5px solid #e5a96c;font-size:12.5px;line-height:1.25;box-shadow:3px 3px 0 rgba(44,27,16,.28);white-space:nowrap}
 .atlas-hover-tip strong{display:block;color:#ffd599;font-size:13px}
 
-.ed-spotlight{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;background:#fff5e8;border:1px solid #e4c6a4;border-left:4px solid #b8570c;padding:12px 15px;margin:12px 0 16px}
+.ed-spotlight{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;background:#fff5e8;border:1px solid #e4c6a4;padding:12px 15px;margin:12px 0 16px}
 .ed-spotlight.ed-triple-spot{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ed-spotlight>div{display:grid;gap:2px;align-content:start;min-width:0}
 .ed-spotlight span{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#7a583b}
@@ -54,7 +54,7 @@
 .atlas-price-row,.atlas-price-ticks{font-size:14.5px;grid-template-columns:minmax(108px,1fr) minmax(0,2.3fr) minmax(104px,auto);gap:10px}
 .atlas-price-row{min-height:42px;padding:6px 8px;border-bottom:1px solid #f3e4d2;transition:background .12s}
 .atlas-price-row:hover{background:#fff3e2}
-.atlas-price-row.selected-price{background:#fde6c7;border-left:4px solid #983e0a}
+.atlas-price-row.selected-price{background:#fde6c7;}
 .atlas-price-bar.px-segmented{height:13px;background:repeating-linear-gradient(90deg,#9e420e 0 12px,#fff7eb 12px 14px);box-shadow:inset 0 -2px #732f09;border:1px solid #732f09}
 .atlas-price-bar.px-segmented.median{background:repeating-linear-gradient(90deg,#de8b3c 0 12px,#fff7eb 12px 14px);box-shadow:inset 0 -2px #9e5a1b;border-color:#9e5a1b}
 .atlas-price-bar.ed-bar{height:12px;background:#9e420e;border-radius:2px;transition:width .25s ease}

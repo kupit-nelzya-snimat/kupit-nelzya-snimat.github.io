@@ -12,9 +12,9 @@ function nativeMap(container,selectFn,initialName='',opts={}){
  const head=el('div','atlas-heading'),canvas=el('div','atlas-canvas'),panel=el('aside','atlas-card');
  const titleBox=el('div','atlas-heading-label');
  if(isArticle){
-  titleBox.innerHTML='<span class="ed-kicker">Интерактивная карта · 126 районов и округов Москвы</span><strong>Медианная цена квадратного метра по районам</strong>';
+  titleBox.innerHTML='<span class="ed-kicker">Интерактивная карта – 126 районов и округов Москвы</span><strong>Медианная цена квадратного метра по районам</strong>';
  }else{
-  titleBox.textContent='Пиксельная карта Москвы · медиана цены, ₽/м²';
+  titleBox.textContent='Пиксельная карта Москвы – медиана цены, ₽/м²';
  }
  head.append(titleBox);
  const search=el('input','atlas-search');search.type='search';search.placeholder='Найти район...';search.setAttribute('aria-label','Найти район');
@@ -39,7 +39,7 @@ function nativeMap(container,selectFn,initialName='',opts={}){
  if(quickRow)wrap.append(head,quickRow,canvas,panel);else wrap.append(head,canvas,panel);
 
  const credit=el('p',isArticle?'ed-chart-foot':'atlas-source');
- credit.innerHTML='<span>Интерактивная карта по данным автора: <strong>Панина Елизавета</strong> · Источники: GetFlip (21.12.2026), Sobroker (Восточный, 22.12.2026), OpenStreetMap.</span><span class="ed-orig-links"><a href="https://public.flourish.studio/visualisation/31311890/" target="_blank" rel="noopener">Оригинал карты во Flourish ↗</a> · <a href="https://public.flourish.studio/visualisation/31323704/" target="_blank" rel="noopener">Пиксельная карта во Flourish ↗</a></span>';
+ credit.innerHTML='<span>Интерактивная карта по данным автора: <strong>Панина Елизавета</strong> – Источники: GetFlip (21.12.2026), Sobroker (Восточный, 22.12.2026), OpenStreetMap.</span><span class="ed-orig-links"><a href="https://public.flourish.studio/visualisation/31311890/" target="_blank" rel="noopener">Оригинал карты во Flourish ↗</a> – <a href="https://public.flourish.studio/visualisation/31323704/" target="_blank" rel="noopener">Пиксельная карта во Flourish ↗</a></span>';
  wrap.append(credit);container.append(wrap);
 
  const CITY_MEDIAN=474000;
@@ -67,7 +67,7 @@ function nativeMap(container,selectFn,initialName='',opts={}){
   const diffText=diffPct===0?'На уровне медианы Москвы':(diffPct>0?'+'+diffPct+'% выше':'−'+Math.abs(diffPct)+'% ниже')+' медианы Москвы (474 тыс. ₽)';
   const srcNote=d.name==='Восточный'?'Отдельная оценка Sobroker (22.12.2026).':'Срез GetFlip (21.12.2026).';
   panel.replaceChildren(
-   el('p','atlas-kicker',d.okrug+' · '+diffText),
+   el('p','atlas-kicker',d.okrug+' – '+diffText),
    el('h3','',d.name),
    el('span','atlas-value',fmt(d.price)+' ₽'),
    el('p','atlas-label','Медианная цена 1 м²'),
@@ -87,7 +87,7 @@ function nativeMap(container,selectFn,initialName='',opts={}){
   p.classList.add('atlas-district');
   p.onclick=()=>show(d);
   p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(d)}};
-  p.addEventListener('pointerenter',()=>{tip.hidden=false;tip.innerHTML='<strong>'+d.name+'</strong><span>'+fmt(d.price)+' ₽/м² · '+d.distance.toLocaleString('ru-RU')+' км</span>'});
+  p.addEventListener('pointerenter',()=>{tip.hidden=false;tip.innerHTML='<strong>'+d.name+'</strong><span>'+fmt(d.price)+' ₽/м² – '+d.distance.toLocaleString('ru-RU')+' км</span>'});
   p.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();tip.style.left=Math.min(r.width-150,Math.max(8,e.clientX-r.left+12))+'px';tip.style.top=Math.max(8,e.clientY-r.top-38)+'px'});
   p.addEventListener('pointerleave',()=>{tip.hidden=true});
   shapes.append(p);nodes.set(d.name,p);
@@ -106,12 +106,12 @@ function nativeMap(container,selectFn,initialName='',opts={}){
 
  if(quickRow){
   const picks=[
-   ['Самый доступный · ТАО','Троицкий административный округ'],
-   ['Капотня · 277 тыс.','Капотня'],
+   ['Самый доступный – ТАО','Троицкий административный округ'],
+   ['Капотня – 277 тыс.','Капотня'],
    ['Рязанский','Рязанский'],
    ['Сокольники','Сокольники'],
-   ['Якиманка · 812 тыс.','Якиманка'],
-   ['Максимум · Хамовники','Хамовники']
+   ['Якиманка – 812 тыс.','Якиманка'],
+   ['Максимум – Хамовники','Хамовники']
   ];
   for(const [lbl,dname] of picks){
    const item=A.districts.find(x=>x.name===dname);
@@ -124,7 +124,7 @@ function nativeMap(container,selectFn,initialName='',opts={}){
  search.addEventListener('input',()=>{
   suggestions.replaceChildren();let v=search.value.trim().toLowerCase();if(!v)return;
   for(const d of A.districts.filter(q=>q.name.toLowerCase().includes(v)).slice(0,7)){
-   const button=el('button','',d.name+' · '+fmt(d.price)+' ₽');button.type='button';button.onclick=()=>show(d);suggestions.append(button);
+   const button=el('button','',d.name+' – '+fmt(d.price)+' ₽');button.type='button';button.onclick=()=>show(d);suggestions.append(button);
   }
  });
  btnAll.onclick=()=>reset([0,0,920,640]);btnCore.onclick=()=>reset(A.coreBounds);btnNew.onclick=()=>reset([212,248,430,374]);
@@ -141,10 +141,10 @@ function mortgageDonut(section,isArticle=false){
  section.classList.add(isArticle?'ed-infographic':'pixel-vis-card');
  if(isArticle){
   const head=el('div','ed-chart-head');
-  head.innerHTML='<span class="ed-kicker">Интерактивная диаграмма · Январь–октябрь 2026 года</span><h3>Выдача ипотечных кредитов по 11 регионам России</h3><p>Переключайте месяцы, запустите анимацию с января по октябрь или наведите на сектор региона, чтобы сравнить объёмы выдач.</p>';
+  head.innerHTML='<span class="ed-kicker">Интерактивная диаграмма – Январь–октябрь 2026 года</span><h3>Выдача ипотечных кредитов по 11 регионам России</h3><p>Переключайте месяцы, запустите анимацию с января по октябрь или наведите на сектор региона, чтобы сравнить объёмы выдач.</p>';
   section.append(head);
  }else{
-  section.append(el('h3','','Выдача ипотек по 11 регионам · 2026'),el('p','cube-desc','Нажмите на месяц, чтобы увидеть, сколько кредитов выдали в Москве и других регионах.'));
+  section.append(el('h3','','Выдача ипотек по 11 регионам – 2026'),el('p','cube-desc','Нажмите на месяц, чтобы увидеть, сколько кредитов выдали в Москве и других регионах.'));
  }
 
  const controls=el('div','px-month-pills');
@@ -185,7 +185,7 @@ function mortgageDonut(section,isArticle=false){
   const r=A.mortgages[regIdx]||A.mortgages[0],n=valFor(r,i),total=A.mortgages.reduce((s,x)=>s+valFor(x,i),0);
   const share=(n/total*100).toFixed(1).replace('.',','),msk=valFor(A.mortgages[0],i);
   const vsMsk=regIdx===0?'Лидер выборки из 11 регионов':('В '+(msk/Math.max(1,n)).toFixed(2).replace('.',',')+' раза меньше выдач Москвы');
-  spotlight.innerHTML='<div><span>Выбранный регион · '+periodTitle(i)+'</span><strong>'+r.name+': '+fmt(n)+' кредитов</strong></div><div><span>Доля среди 11 регионов</span><strong>'+share+'%</strong><small>'+vsMsk+'</small></div>';
+  spotlight.innerHTML='<div><span>Выбранный регион – '+periodTitle(i)+'</span><strong>'+r.name+': '+fmt(n)+' кредитов</strong></div><div><span>Доля среди 11 регионов</span><strong>'+share+'%</strong><small>'+vsMsk+'</small></div>';
  }
 
  function draw(i){
@@ -227,7 +227,7 @@ function mortgageDonut(section,isArticle=false){
  }
  draw(isArticle?10:9);
  const foot=el('p',isArticle?'ed-chart-foot':'atlas-source');
- foot.innerHTML='<span>Диаграмма по данным автора: <strong>Панина Елизавета</strong> · Источник: Банк России (табл. 02_10).</span><a href="https://public.flourish.studio/visualisation/31323843/" target="_blank" rel="noopener">Оригинал инфографики во Flourish ↗</a>';
+ foot.innerHTML='<span>Диаграмма по данным автора: <strong>Панина Елизавета</strong> – Источник: Банк России (табл. 02_10).</span><a href="https://public.flourish.studio/visualisation/31323843/" target="_blank" rel="noopener">Оригинал инфографики во Flourish ↗</a>';
  section.append(foot);
 }
 
@@ -237,7 +237,7 @@ function regionalPriceChart(section,mode,selected,isArticle=false){
  section.classList.add(isArticle?'ed-infographic':'pixel-vis-card');
  if(isArticle){
   const head=el('div','ed-chart-head');
-  head.innerHTML='<span class="ed-kicker">Интерактивное сравнение · 10 районов Москвы</span><h3>Средняя цена (ИРН) и медиана объявлений (GetFlip)</h3><p>Нажмите на любой район или отсортируйте список, чтобы увидеть, насколько расходятся две методики оценки квадратного метра.</p>';
+  head.innerHTML='<span class="ed-kicker">Интерактивное сравнение – 10 районов Москвы</span><h3>Средняя цена (ИРН) и медиана объявлений (GetFlip)</h3><p>Нажмите на любой район или отсортируйте список, чтобы увидеть, насколько расходятся две методики оценки квадратного метра.</p>';
   section.append(head);
  }else{
   section.append(
@@ -271,7 +271,7 @@ function regionalPriceChart(section,mode,selected,isArticle=false){
  function updateSpot(d){
   if(!d)return;
   const diff=d.median-d.mean,pct=Math.round(diff/d.mean*100);
-  spotlight.innerHTML='<div><span>Район · '+d.name+'</span><strong>ИРН: '+fmt(d.mean)+' ₽/м²  ·  GetFlip: '+fmt(d.median)+' ₽/м²</strong></div><div><span>Разница оценок</span><strong>+'+fmt(diff)+' ₽/м² (+'+pct+'%)</strong><small>За 35 м²: '+fmt(d.mean*35)+' ₽ против '+fmt(d.median*35)+' ₽</small></div>';
+  spotlight.innerHTML='<div><span>Район – '+d.name+'</span><strong>ИРН: '+fmt(d.mean)+' ₽/м² – GetFlip: '+fmt(d.median)+' ₽/м²</strong></div><div><span>Разница оценок</span><strong>+'+fmt(diff)+' ₽/м² (+'+pct+'%)</strong><small>За 35 м²: '+fmt(d.mean*35)+' ₽ против '+fmt(d.median*35)+' ₽</small></div>';
  }
 
  function renderRows(){
@@ -300,7 +300,7 @@ function regionalPriceChart(section,mode,selected,isArticle=false){
  renderRows();
 
  const foot=el('p',isArticle?'ed-chart-foot':'atlas-source');
- foot.innerHTML='<span>Диаграмма по данным автора: <strong>Панина Елизавета</strong> · Источники: ИРН (ноябрь 2026), GetFlip (декабрь 2026).</span><a href="https://public.flourish.studio/visualisation/31323716/" target="_blank" rel="noopener">Оригинал инфографики во Flourish ↗</a>';
+ foot.innerHTML='<span>Диаграмма по данным автора: <strong>Панина Елизавета</strong> – Источники: ИРН (ноябрь 2026), GetFlip (декабрь 2026).</span><a href="https://public.flourish.studio/visualisation/31323716/" target="_blank" rel="noopener">Оригинал инфографики во Flourish ↗</a>';
  section.append(foot);
 }
 
@@ -340,7 +340,7 @@ function pairedPrices(container){
  }
  control.oninput=()=>set(+control.value);set(ds.length-1);
  const foot=el('p','atlas-source');
- foot.innerHTML='На основе <a href="https://datawrapper.dwcdn.net/aLeMW/1/" target="_blank" rel="noopener">оригинала в Datawrapper</a> · Росстат, Банк России · Автор: Панина Елизавета.';
+ foot.innerHTML='На основе <a href="https://datawrapper.dwcdn.net/aLeMW/1/" target="_blank" rel="noopener">оригинала в Datawrapper</a> – Росстат, Банк России – Автор: Панина Елизавета.';
  sec.append(foot);
 }
 
@@ -350,17 +350,17 @@ function articlePriceTimeline(container){
  const ds=A.priceTimeline,base=ds[0];
  const sec=el('section','ed-infographic ed-timeline-card');
  const head=el('div','ed-chart-head');
- head.innerHTML='<span class="ed-kicker">Интерактивный график · 39 кварталов (I кв. 2017 – III кв. 2026)</span><h3>Как новостройки обогнали вторичку в Москве</h3><p>Наводите мышку на любую точку, двигайте ползунок или нажимайте на ключевые повороты рынка.</p>';
+ head.innerHTML='<span class="ed-kicker">Интерактивный график – 39 кварталов (I кв. 2017 – III кв. 2026)</span><h3>Как новостройки обогнали вторичку в Москве</h3><p>Наводите мышку на любую точку, двигайте ползунок или нажимайте на ключевые повороты рынка.</p>';
  sec.append(head);
 
  const chips=el('div','ed-quick-chips');
  const milestones=[
-  [0,'2017 I кв. · Вторичка дороже'],
-  [10,'2019 III кв. · Эскроу-счета'],
-  [13,'2020 II кв. · Льготная ипотека'],
-  [21,'2022 II кв. · Резкий отрыв'],
-  [30,'2024 III кв. · Отмена массовой льготы'],
-  [38,'2026 III кв. · 493 тыс. ₽/м²']
+  [0,'2017 I кв. – Вторичка дороже'],
+  [10,'2019 III кв. – Эскроу-счета'],
+  [13,'2020 II кв. – Льготная ипотека'],
+  [21,'2022 II кв. – Резкий отрыв'],
+  [30,'2024 III кв. – Отмена массовой льготы'],
+  [38,'2026 III кв. – 493 тыс. ₽/м²']
  ];
  const chipBtns=milestones.map(([idx,lbl])=>{const b=el('button','ed-chip',lbl);b.type='button';b.onclick=()=>select(idx);chips.append(b);return {idx,b}});
 
@@ -417,9 +417,9 @@ function articlePriceTimeline(container){
   dotS.setAttribute('cx',xx);dotS.setAttribute('cy',y(d.s));
   const multP=(d.p/base.p).toFixed(2).replace('.',','),multS=(d.s/base.s).toFixed(2).replace('.',',');
   readout.innerHTML=
-   '<div><span>Период · '+(i+1)+'-й квартал из 39</span><strong>'+d.q+'</strong><small>'+(i>=32?'Данные Росстата / обзора ЦБ':'Данные ЕМИСС Росстата')+'</small></div>'+
+   '<div><span>Период – '+(i+1)+'-й квартал из 39</span><strong>'+d.q+'</strong><small>'+(i>=32?'Данные Росстата / обзора ЦБ':'Данные ЕМИСС Росстата')+'</small></div>'+
    '<div><span>Новостройки</span><strong style="color:#983e0a">'+fmt(d.p)+' ₽/м²</strong><small>×'+multP+' к I кв. 2017</small></div>'+
-   '<div><span>Вторичное жильё</span><strong style="color:#b8681e">'+fmt(d.s)+' ₽/м²</strong><small>×'+multS+' к I кв. 2017 · '+(gap>=0?'первичка +'+fmt(gap)+' ₽':'вторичка +'+fmt(-gap)+' ₽')+'</small></div>';
+   '<div><span>Вторичное жильё</span><strong style="color:#b8681e">'+fmt(d.s)+' ₽/м²</strong><small>×'+multS+' к I кв. 2017 – '+(gap>=0?'первичка +'+fmt(gap)+' ₽':'вторичка +'+fmt(-gap)+' ₽')+'</small></div>';
  }
 
  const hit=ev=>{const r=g.getBoundingClientRect();const xx=(ev.clientX-r.left)*W/r.width;select(Math.round((xx-x0)*(ds.length-1)/(x1-x0)))};
@@ -428,7 +428,7 @@ function articlePriceTimeline(container){
  slider.oninput=()=>select(+slider.value);
 
  const foot=el('p','ed-chart-foot');
- foot.innerHTML='<span>Диаграмма по данным автора: <strong>Панина Елизавета</strong> · Источники: Росстат (ЕМИСС 31452), Банк России (табл. 34).</span><a href="https://datawrapper.dwcdn.net/aLeMW/1/" target="_blank" rel="noopener">Оригинал инфографики в Datawrapper ↗</a>';
+ foot.innerHTML='<span>Диаграмма по данным автора: <strong>Панина Елизавета</strong> – Источники: Росстат (ЕМИСС 31452), Банк России (табл. 34).</span><a href="https://datawrapper.dwcdn.net/aLeMW/1/" target="_blank" rel="noopener">Оригинал инфографики в Datawrapper ↗</a>';
  sec.append(chips,leg,readout,g,slider,foot);
  container.append(sec);
  select(ds.length-1);
@@ -473,10 +473,10 @@ function moveRoute(container,fromName,toName,cb){
  const dot=marker(start,'#452819',6),startPin=marker(start,'#8C6D40',7),endPin=marker(end,'#C35220',7.5),centrePin=marker(mid,'#6B7954',5);
  const centreTitle=svg('title');centreTitle.textContent='Условная точка работы в центре';centrePin.append(centreTitle);
  overlay.append(line,centrePin,startPin,endPin,dot);g.append(map,overlay);section.append(g);
- const labels=el('div','atlas-route-labels'),endpoint=(kind,d,mins)=>{const card=el('div','atlas-route-endpoint '+kind),tag=el('small','',kind==='origin'?'Отправление':'Назначение');card.append(tag,el('strong','',d.name));if(!d.isCentre)card.append(el('span','',Number(d.distance).toLocaleString('ru-RU')+' км до Кремля · '+mins+' мин. до центра (сценарий)'));else card.append(el('span','','Условная точка в центре города'));return card};
+ const labels=el('div','atlas-route-labels'),endpoint=(kind,d,mins)=>{const card=el('div','atlas-route-endpoint '+kind),tag=el('small','',kind==='origin'?'Отправление':'Назначение');card.append(tag,el('strong','',d.name));if(!d.isCentre)card.append(el('span','',Number(d.distance).toLocaleString('ru-RU')+' км до Кремля – '+mins+' мин. до центра (сценарий)'));else card.append(el('span','','Условная точка в центре города'));return card};
  labels.append(endpoint('origin',from,fromMinutes),endpoint('destination',to,toMinutes));section.append(labels);
  const home=to.isCentre?from:to,time=minutes===null?'Н/Д':minutes>=60?Math.floor(minutes/60)+' ч'+(minutes%60?' '+minutes%60+' мин':''):minutes+' мин';
- readout.setAttribute('role','status');readout.append(el('span','atlas-route-minutes',time),el('strong','','Условное время до работы в центре'),el('small','',home.isCentre?'Поездка в пределах центра':home.name+' · '+Number(home.distance).toLocaleString('ru-RU')+' км до Кремля по прямой'));section.append(readout);
+ readout.setAttribute('role','status');readout.append(el('span','atlas-route-minutes',time),el('strong','','Условное время до работы в центре'),el('small','',home.isCentre?'Поездка в пределах центра':home.name+' – '+Number(home.distance).toLocaleString('ru-RU')+' км до Кремля по прямой'));section.append(readout);
  const button=el('button','atlas-route-replay','Повторить маршрут');button.type='button';section.append(button);
  let anim=0,done=false;const complete=()=>{if(!done){done=true;if(typeof cb==='function')cb(result)}};
  function cancel(){if(anim){cancelAnimationFrame(anim);anim=0}}
