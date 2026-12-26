@@ -5,7 +5,7 @@
 <title>Купить нельзя снимать</title>
 <meta name="description" content="Исследование и интерактивная история о жилье в Москве: сколько зарплат стоит квадратный метр и что сейчас разумнее – покупать квартиру или снимать.">
 <link rel="stylesheet" href="style.css?v=19">
-<link rel="stylesheet" href="charts-v6.css?v=19"><link rel="stylesheet" href="story-v6.css?v=18"><link rel="stylesheet" href="route-v7.css?v=19"><link rel="stylesheet" href="story-v7.css?v=18"><link rel="stylesheet" href="charts-v8.css?v=20"><link rel="stylesheet" href="story-v8.css?v=18"><link rel="stylesheet" href="time-machine.css?v=19"><style id="article-motion-v1">
+<link rel="stylesheet" href="charts-v6.css?v=19"><link rel="stylesheet" href="story-v6.css?v=18"><link rel="stylesheet" href="route-v7.css?v=19"><link rel="stylesheet" href="story-v7.css?v=18"><link rel="stylesheet" href="charts-v8.css?v=22"><link rel="stylesheet" href="story-v8.css?v=18"><link rel="stylesheet" href="time-machine.css?v=19"><style id="article-motion-v1">
 /* Article-only editorial motion, inspired by the supplied longread. */
 #article .article-progress{position:fixed;top:var(--article-header-bottom,65px);left:0;right:0;height:3px;z-index:21;background:transparent;pointer-events:none}
 #article .article-progress>i{display:block;width:100%;height:100%;background:var(--orange,#b8570c);transform:scaleX(0);transform-origin:left center;will-change:transform}
@@ -76,7 +76,38 @@
 <p class="game-foot">Вымышленная история на основе реальных данных, не финансовая рекомендация. <a href="#article" data-route="article">Посмотреть реальные данные</a>.</p>
 </main>
 <footer><span>Купить нельзя снимать</span><span>Мультимедийное дата-журналистское исследование – Москва, 2026</span></footer>
-<script src="model.js?v=18"></script><script src="affordability-data.js?v=18"></script><script src="time-machine.js?v=19"></script><script src="atlas-data.js?v=18"></script><script src="mortgage-rates.js?v=18"></script><script src="atlas.js?v=20"></script><script src="world.js?v=19"></script><script src="app.js?v=19"></script>
+<script src="model.js?v=18"></script><script src="affordability-data.js?v=18"></script><script src="time-machine.js?v=19"></script><script src="atlas-data.js?v=18"></script><script src="mortgage-rates.js?v=18"></script><script src="atlas.js?v=22"></script><script src="world.js?v=19"></script><script src="app.js?v=19"></script>
+<script id="editorial-typography">
+(function(){
+ 'use strict';
+ const selector='#article .article-body :is(p,h1,h2,h3,h4,li,figcaption), #home :is(p,h2), footer span';
+ // Apply nonbreaking spaces to visible prose only, including across inline links/emphasis.
+ const space='[ \t\u00a0\u202f]';
+ const rules=[
+ /(?<![\p{L}\p{N}])(?:а|без|в|во|да|для|до|за|и|из|или|к|ко|ли|на|над|не|ни|но|о|об|от|по|под|при|про|с|со|у|же|бы|то|что|как|чем|где|чей|так|тем|том|тех)[ \t\u00a0\u202f]+(?=[\p{L}\p{N}«(])/giu,
+ /\d+(?:[,.]\d+)?(?:[ \t\u00a0\u202f]+\d{3}(?!\d))*(?:[ \t\u00a0\u202f]+(?:тыс\.?|тысяч(?:а|и)?|млн\.?|миллион(?:а|ов)?|млрд\.?|руб\.?|рубл(?:ь|я|ей)|₽(?:\/м²|\/мес\.)?|%|п\.\s?п\.|м²|кв\.\s?м|лет|год(?:а|ов)?|месяц(?:а|ев)?|минут(?:а|ы)?|час(?:а|ов)?)(?![\p{L}\p{N}]))+/giu,
+ /\d+(?:[,.]\d+)?(?:[ \t\u00a0\u202f]+\d{3}(?!\d))+/gu,
+ /\([^()\n]{1,34}\)/gu
+ ];
+ function protect(block){
+  const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement.closest('script,style,svg,canvas,iframe,input,textarea,select')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+  let n,offset=0;const nodes=[];
+  while((n=walker.nextNode())){nodes.push({n,start:offset});offset+=n.data.length}
+  if(!nodes.length)return;
+  const original=nodes.map(x=>x.n.data).join('');
+  const chars=original.split('');
+  for(const rule of rules){rule.lastIndex=0;for(const m of original.matchAll(rule)){for(let i=m.index;i<m.index+m[0].length;i++)if(chars[i]===' '||chars[i]==='\t')chars[i]='\u00a0'}}
+  const next=chars.join('');
+  if(next!==original)for(const {n,start} of nodes){const value=next.slice(start,start+n.data.length);if(n.data!==value)n.data=value}
+ }
+ function apply(){document.querySelectorAll(selector).forEach(protect)}
+ apply();
+ let queued=false;
+ const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;observer.disconnect();apply();watch()})}});
+ function watch(){for(const id of ['article','home']){const root=document.getElementById(id);if(root)observer.observe(root,{subtree:true,childList:true,characterData:true})}}
+ watch();
+})();
+</script>
 <script id="article-motion-v1-script">
 (function(){
  'use strict';

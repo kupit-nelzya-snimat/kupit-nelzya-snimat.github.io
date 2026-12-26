@@ -106,20 +106,19 @@ function nativeMap(container,selectFn,initialName='',opts={}){
 
  if(quickRow){
   const ranked=A.districts.filter(d=>Number.isFinite(d.price)&&d.price>0).slice().sort((a,b)=>a.price-b.price);
-  const groups=[
-   ['Самые доступные',ranked.slice(0,3)],
-   ['Самые дорогие',ranked.slice(-3)]
-  ];
-  for(const [label,items] of groups){
-   const group=el('div','ed-quick-group');
-   group.setAttribute('role','group');group.setAttribute('aria-label',label);
-   group.append(el('strong','ed-quick-label',label));
-   for(const item of items){
-    const name=item.okrug==='ТАО'?'Троицкий округ':item.name;
-    const b=el('button','ed-chip',name+' – '+fmt(item.price/1000)+' тыс. ₽');b.type='button';
-    b.onclick=()=>show(item);group.append(b);
-   }
-   quickRow.append(group);
+  quickRow.classList.add('ed-map-rank');
+  const items=[...ranked.slice(0,3),...ranked.slice(-3)];
+  quickRow.setAttribute('aria-label','Три самых доступных и три самых дорогих территории');
+  for(const [i,item] of items.entries()){
+   const name=item.okrug==='ТАО'?'Троицкий округ':item.name;
+   const cell=el('div','ed-map-rank-cell');
+   const b=el('button','ed-chip');
+   b.type='button';
+   b.append(el('span','ed-rank-name',name),el('span','ed-rank-price',fmt(item.price/1000)+'\u00a0тыс.\u00a0₽'));
+   b.onclick=()=>show(item);
+   cell.append(b);
+   if(i===0||i===items.length-1)cell.append(el('small','ed-quick-label',i===0?'Самые доступные':'Самые дорогие'));
+   quickRow.append(cell);
   }
  }
 

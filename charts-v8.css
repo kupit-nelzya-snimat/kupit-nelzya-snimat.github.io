@@ -129,3 +129,12 @@
  .px-wage-cols,.ed-wage-bars{overflow-x:auto;grid-template-columns:repeat(10,minmax(46px,1fr));height:215px}
  .timeline-chart .timeline-svg text{font-size:16px}
 }
+
+/* Six ranked shortcuts on one row; narrow screens scroll the row, not the page. */
+.ed-map-rank{display:grid;grid-template-columns:repeat(6,minmax(106px,1fr));gap:6px;align-items:start;overflow-x:auto;padding:2px 2px 5px;min-width:0}
+.ed-map-rank-cell{display:grid;grid-template-rows:auto auto;min-width:0;gap:4px}
+.ed-map-rank .ed-chip{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:54px;padding:6px 4px;line-height:1.18;text-align:center;width:100%}
+.ed-rank-name{font-size:12px;white-space:normal}
+.ed-rank-price{font-size:12px;white-space:nowrap}
+.ed-map-rank .ed-quick-label{min-width:0;font-size:10px;line-height:1.2;color:#6d665c;font-weight:500;opacity:.78;white-space:nowrap;text-align:left}
+.ed-map-rank-cell:last-child .ed-quick-label{text-align:right}
